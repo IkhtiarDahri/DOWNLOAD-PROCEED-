@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Project - Ikhtiar Dahri</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: #0f172a;
+    font-family: Arial, sans-serif;
+    color: white;
+  }
+
+  .main-container {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 16px 45px;
+    font-size: 18px;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: 0.3s;
+    box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+  }
+
+  button:hover:not(:disabled) {
+    background: #1d4ed8;
+    transform: scale(1.02);
+  }
+
+  button:disabled {
+    background: #475569;
+    cursor: not-allowed;
+  }
+
+  .progress-circle {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #ffffff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    display: none;
+  }
+
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+
+  footer {
+    padding: 20px;
+    font-size: 14px;
+    color: #94a3b8;
+    text-align: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="main-container">
+  <button id="downloadBtn" onclick="startDownload()">
+    <span id="text">Download Now</span>
+    <span class="progress-circle" id="loader"></span>
+  </button>
+</div>
+
+<footer>
+  Copyright ©️ 2025 **Ikhtiar Dahri**. All Rights Reserved.
+</footer>
+
+<script>
+function startDownload() {
+  var btn = document.getElementById("downloadBtn");
+  var text = document.getElementById("text");
+  var loader = document.getElementById("loader");
+
+  // Sample File Link
+  var fileUrl = "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf";
+  var fileName = "ProjectFile.pdf";
+
+  btn.disabled = true;
+  loader.style.display = "inline-block";
+  
+  var progress = 0;
+
+  var fakeDownload = setInterval(function() {
+    progress++;
+    
+    // Yahan maine code ko bilkul simple kar diya hai taake error na aaye
+    text.textContent = "Downloading " + progress + "%";
+
+    if (progress >= 100) {
+      clearInterval(fakeDownload);
+      
+      // File download logic
+      var link = document.createElement("a");
+      link.href = fileUrl;
+      link.setAttribute("download", fileName);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      loader.style.display = "none";
+      text.textContent = "Finished! ✓";
+      btn.style.background = "#16a34a";
+
+      setTimeout(function() {
+        text.textContent = "Download Now";
+        btn.style.background = "#2563eb";
+        btn.disabled = false;
+      }, 4000);
+    }
+  }, 30);
+}
+</script>
+
+</body>
+</html>
